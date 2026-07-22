@@ -1,0 +1,96 @@
+/* Nexus Games Store — Responsive layouts */
+
+@media (max-width: 1024px) {
+  :root { --section-space: 5.5rem; }
+  .hero__grid { grid-template-columns: 1fr .72fr; gap: 2rem; }
+  .hero-card__art { height: 350px; }
+  .game-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2.5rem; }
+  .about__grid { gap: 4rem; }
+  .contact__panel { gap: 3rem; padding: 3rem; }
+  .catalog-controls { grid-template-columns: 1fr; }
+  .catalog-controls__toggles { grid-column: auto; }
+}
+
+@media (max-width: 768px) {
+  .container { width: min(calc(100% - 2rem), var(--container-width)); }
+  .navbar { min-height: 4.75rem; }
+  .navbar__links { position: absolute; top: calc(100% + .5rem); left: 1rem; right: 1rem; height: auto; padding: .75rem; display: flex; align-items: stretch; flex-direction: column; gap: .25rem; border: 1px solid var(--glass-border); border-radius: var(--radius-lg); background: rgba(22,18,27,.94); box-shadow: var(--shadow-soft); backdrop-filter: blur(20px); opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(-.75rem); transition: .25s ease; }
+  .navbar__links.is-open { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0); }
+  .navbar__links li, .navbar__links a { width: 100%; }
+  .navbar__links a { min-height: 3rem; padding-inline: 1rem; display: flex; border-radius: var(--radius-sm); }
+  .navbar__links a:hover { background: rgba(123,47,247,.12); }
+  .navbar__links .is-active::after { display: none; }
+  :root[data-theme="light"] .navbar__links { background: rgba(255,255,255,.95); }
+  .menu-button { display: grid; }
+  .menu-button span { transition: transform .25s ease; }
+  .menu-button.is-active span:first-child { transform: translateY(.175rem) rotate(45deg); }
+  .menu-button.is-active span:last-child { transform: translateY(-.175rem) rotate(-45deg); }
+  .hero { min-height: 920px; height: auto; padding: 4rem 0 6rem; }
+  .hero__grid { grid-template-columns: 1fr; }
+  .hero h1 { font-size: clamp(4rem, 15vw, 6rem); }
+  .hero__stats { gap: 2rem; }
+  .hero__visual { min-height: 490px; }
+  .hero-card { width: min(82%, 360px); }
+  .scroll-cue { display: none; }
+  .section-heading { align-items: start; }
+  .deal-countdown { margin-left: 0; }
+  .about__grid, .contact__panel { grid-template-columns: 1fr; gap: 2.5rem; }
+  .about { padding-block: 6rem; }
+  .contact__panel { padding: 2.5rem; }
+  .footer__grid { grid-template-columns: 2fr 1fr 1fr; }
+  .footer__grid > nav:last-child { grid-column: 2; }
+  .game-modal, .auth-modal { max-height: calc(100dvh - 1rem); overflow-y: auto; }
+  .game-modal__panel, .auth-modal__panel { grid-template-columns: 1fr; }
+  .game-modal__media { min-height: 310px; height: 42vh; }
+  .game-modal__media::after { background: linear-gradient(0deg, rgba(22,18,27,.8), transparent 45%); }
+  .game-modal__content, .auth-modal__content { padding: 2rem; }
+  .auth-modal__intro { min-height: 180px; }
+  .auth-modal__intro > div { margin-top: 3rem; }
+  .auth-modal__intro h2 { font-size: 2.5rem; }
+}
+
+@media (max-width: 520px) {
+  :root { --section-space: 4.5rem; }
+  #navbar-search { display: none; }
+  .navbar__actions { gap: .05rem; }
+  .icon-button, .menu-button { width: 2.4rem; }
+  .hero { min-height: 830px; padding-bottom: 4rem; }
+  .hero h1 { font-size: clamp(3.5rem, 18vw, 5rem); }
+  .hero__copy { font-size: .9rem; }
+  .button-group { flex-direction: column; }
+  .button-group .button { width: 100%; }
+  .hero__stats { justify-content: space-between; gap: 1rem; }
+  .hero__visual { min-height: 400px; }
+  .hero-card { width: 85%; }
+  .hero-card__art { height: 300px; }
+  .hero-card__art span { font-size: 6rem; }
+  .section-heading { flex-direction: column; gap: .8rem; }
+  .section-heading h2, .about h2, .contact h2 { font-size: 2.35rem; }
+  .deal-countdown { order: 3; }
+  .catalog-controls { padding: .75rem; }
+  .catalog-controls__selects { flex-direction: column; }
+  .catalog-controls__selects label { min-width: 0; }
+  .catalog-controls__toggles { flex-wrap: wrap; }
+  .game-grid { grid-template-columns: 1fr; }
+  .game-card__media { aspect-ratio: 4 / 4.5; }
+  .game-card__cart span { display: none; }
+  .contact { padding-bottom: 1rem; }
+  .contact__panel { width: calc(100% - 2rem); padding: 3.5rem 1rem; }
+  .contact__form { grid-template-columns: 1fr; }
+  .contact__form .form-field--full, .contact__submit { grid-column: auto; }
+  .footer__grid { grid-template-columns: 1fr 1fr; }
+  .footer__grid > div { grid-column: 1 / -1; }
+  .footer__grid > nav:last-child { grid-column: auto; }
+  .footer__bottom { align-items: start; flex-direction: column; gap: .8rem; }
+  .game-modal, .auth-modal { width: calc(100% - 1rem); max-height: calc(100dvh - 1rem); }
+  .game-modal__media { min-height: 250px; height: 34vh; }
+  .game-modal__content { padding: 1.5rem 1rem; }
+  .game-modal__content h2 { font-size: 2.35rem; }
+  .game-modal__details { grid-template-columns: 1fr; gap: .5rem; margin-block: 1.5rem; }
+  .game-modal__purchase { align-items: stretch; flex-direction: column; }
+  .game-modal__actions { grid-template-columns: 1fr; }
+  .auth-modal__intro { display: none; }
+  .auth-modal__content { padding: 4rem 1rem 1.5rem; }
+  .auth-form__row { grid-template-columns: 1fr; gap: 0; }
+  .scroll-top { right: 1rem; bottom: 1rem; }
+}

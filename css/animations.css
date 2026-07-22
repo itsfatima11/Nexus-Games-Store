@@ -1,0 +1,59 @@
+/* =============================================
+   Nexus Games Store — Motion and interactions
+   ============================================= */
+
+@keyframes hero-reveal {
+  from { opacity: 0; transform: translateY(1.5rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-.8rem); }
+}
+
+@keyframes modal-fade-in {
+  from { opacity: 0; transform: translateY(1.5rem) scale(.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes backdrop-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes loader-progress {
+  from { transform: translateX(-120%); }
+  to { transform: translateX(190%); }
+}
+
+.hero__content > * { animation: hero-reveal .7s both; }
+.hero__content > :nth-child(2) { animation-delay: .08s; }
+.hero__content > :nth-child(3) { animation-delay: .16s; }
+.hero__content > :nth-child(4) { animation-delay: .24s; }
+.hero__content > :nth-child(5) { animation-delay: .32s; }
+.orb { animation: float 6s ease-in-out infinite; }
+.orb--two { animation-delay: -3s; }
+.loading-screen__bar span { animation: loader-progress 1s ease-in-out infinite; }
+
+.button, .icon-button, .section-link, .game-card, .game-card__favorite, .game-card__cart, .toast { transition: transform .3s cubic-bezier(.2,.8,.2,1), opacity .3s ease, visibility .3s ease, box-shadow .3s ease, border-color .3s ease, color .3s ease, background-color .3s ease; }
+.button:hover { transform: translateY(-3px) scale(1.01); box-shadow: 0 14px 36px rgba(123,47,247,.38); }
+.button:active { transform: translateY(-1px) scale(.99); }
+.section-link:hover { border-color: var(--color-accent); color: var(--color-accent); }
+.game-card:hover, .game-card:focus-within { transform: translateY(-7px); border-color: rgba(181,105,255,.38); box-shadow: var(--shadow-neon); }
+.icon-button:hover { transform: translateY(-2px); }
+.game-modal[open] { animation: modal-fade-in .28s cubic-bezier(.2,.8,.2,1) both; }
+.auth-modal[open] { animation: modal-fade-in .28s cubic-bezier(.2,.8,.2,1) both; }
+.game-modal[open]::backdrop { animation: backdrop-fade-in .25s ease both; }
+.auth-modal[open]::backdrop { animation: backdrop-fade-in .25s ease both; }
+.game-modal.is-closing { animation: modal-fade-in .18s ease reverse both; }
+.game-modal.is-closing::backdrop { animation: backdrop-fade-in .18s ease reverse both; }
+.game-modal__close { transition: transform .25s ease, border-color .25s ease, background-color .25s ease; }
+.auth-modal__close, .auth-tabs button { transition: transform .25s ease, border-color .25s ease, background-color .25s ease, color .25s ease; }
+.reveal { opacity: 0; transform: translateY(2rem); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
+.reveal.is-revealed { opacity: 1; transform: translateY(0); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
